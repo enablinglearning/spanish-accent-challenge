@@ -27,7 +27,7 @@ interface QuitConfirmModalProps {
 const QuitConfirmModal: React.FC<QuitConfirmModalProps> = ({ onConfirm, onCancel }) => {
     return (
         <div className="fixed inset-0 bg-black/70 flex items-center justify-center p-4 z-50 backdrop-blur-sm">
-            <div className="w-full max-w-md rounded-2xl p-6 md:p-8 shadow-2xl border bg-slate-800/90 border-yellow-500/50 animate-fade-in-up">
+            <div className="w-full max-w-md max-h-[90vh] overflow-y-auto rounded-2xl p-4 sm:p-6 md:p-8 shadow-2xl border bg-slate-800/90 border-yellow-500/50 animate-fade-in-up">
                 <div className="flex flex-col items-center text-center">
                     <WarningIcon className="w-16 h-16 mb-4 text-yellow-400" />
                     <h2 className="text-3xl font-bold text-white">
@@ -36,7 +36,7 @@ const QuitConfirmModal: React.FC<QuitConfirmModalProps> = ({ onConfirm, onCancel
                     <p className="mt-4 text-slate-300">
                         Perderás tu progreso y tendrás que empezar de nuevo.
                     </p>
-                    <div className="mt-8 w-full flex gap-4">
+                    <div className="mt-6 w-full flex flex-col gap-3 sm:flex-row sm:gap-4">
                          <button 
                             onClick={onCancel}
                             className="w-full px-6 py-3 bg-slate-600 text-white font-bold text-lg rounded-lg hover:bg-slate-500 transition-all duration-300"
@@ -157,7 +157,7 @@ const GameScreen: React.FC<GameScreenProps> = ({ level, sentences, initialSenten
 
   return (
     <div className="flex flex-col items-center gap-8 w-full animate-fade-in">
-      <div className="flex items-center gap-4 w-full">
+      <div className="flex items-center gap-2 sm:gap-4 w-full">
         <Scoreboard 
             score={score} 
             lives={lives} 
@@ -168,7 +168,7 @@ const GameScreen: React.FC<GameScreenProps> = ({ level, sentences, initialSenten
         />
         <button
             onClick={() => setShowQuitConfirm(true)}
-            className="p-3 bg-slate-700 text-slate-300 rounded-full hover:bg-red-600 hover:text-white transition-all duration-300 transform hover:scale-110"
+            className="shrink-0 p-3 bg-slate-700 text-slate-300 rounded-full hover:bg-red-600 hover:text-white transition-all duration-300 transform hover:scale-110"
             aria-label="Salir del juego"
             title="Salir del juego"
         >
@@ -176,7 +176,7 @@ const GameScreen: React.FC<GameScreenProps> = ({ level, sentences, initialSenten
         </button>
       </div>
       
-      <div className="w-full bg-slate-800/50 backdrop-blur-sm rounded-2xl p-6 md:p-10 shadow-xl border border-sky-500/10">
+      <div className="w-full bg-slate-800/50 backdrop-blur-sm rounded-2xl p-3 sm:p-6 md:p-10 shadow-xl border border-sky-500/10">
         <SentenceDisplay
           key={currentSentenceIndex}
           sentence={currentSentence.sentence}

@@ -111,7 +111,7 @@ const SentenceDisplay: React.FC<SentenceDisplayProps> = ({ sentence, wordsToAcce
 
   return (
     <div>
-      <p className="text-2xl md:text-3xl lg:text-4xl text-center text-slate-200 leading-relaxed font-serif">
+      <p className="text-xl sm:text-2xl md:text-3xl lg:text-4xl text-center text-slate-200 leading-relaxed font-serif">
         {words.map((word, wordIdx) => {
           const match = word.match(/^([¿¡]*)(.*?)([.,;?!]*)$/);
           const leadingPunctuation = match ? match[1] : '';
@@ -137,7 +137,7 @@ const SentenceDisplay: React.FC<SentenceDisplayProps> = ({ sentence, wordsToAcce
             <span key={wordIdx} className="inline-block mr-2">
               {leadingPunctuation}
               {isSelected && !isAnswered ? (
-                <span className="bg-sky-800 p-2 rounded-md transition-colors duration-300">
+                <span className="bg-sky-800 px-1 py-2 sm:px-2 rounded-md transition-colors duration-300">
                   {cleanWord.split('').map((char, charIdx) =>
                     VOWELS.includes(char) ? (
                       <button
@@ -166,7 +166,7 @@ const SentenceDisplay: React.FC<SentenceDisplayProps> = ({ sentence, wordsToAcce
           );
         })}
       </p>
-       <p className="text-center text-sky-400 mt-8 text-sm md:text-base h-6">
+       <p className="text-center text-sky-400 mt-8 text-sm md:text-base min-h-6">
         {getInstructionText()}
       </p>
     </div>
