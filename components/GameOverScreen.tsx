@@ -27,8 +27,8 @@ const GameOverScreen: React.FC<GameOverScreenProps> = ({ score, onRestart, won, 
     : "border-red-500/20";
 
   return (
-    <div className={`text-center bg-slate-800/50 backdrop-blur-sm rounded-2xl p-8 md:p-12 shadow-2xl border ${containerBorder}`}>
-       <h1 className={`text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r ${titleGradient} mb-4`}>
+    <div className={`text-center bg-slate-800/50 backdrop-blur-sm rounded-2xl p-4 sm:p-8 md:p-12 shadow-2xl border ${containerBorder}`}>
+       <h1 className={`text-2xl sm:text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r ${titleGradient} mb-4`}>
         {won ? '¡Felicidades!' : '¡Juego terminado!'}
       </h1>
       {won && (
@@ -37,13 +37,13 @@ const GameOverScreen: React.FC<GameOverScreenProps> = ({ score, onRestart, won, 
         </p>
       )}
       <p className="text-xl text-slate-300 mb-6 mt-4">Tu puntuación final es:</p>
-      <div className="flex justify-center items-center gap-4 text-6xl font-bold text-yellow-400 my-8">
+      <div className="flex justify-center items-center gap-2 sm:gap-4 text-5xl sm:text-6xl font-bold text-yellow-400 my-8">
         <StarIcon className="w-16 h-16"/>
         <span>{score}</span>
       </div>
       <button
         onClick={onRestart}
-        className="px-8 py-4 bg-sky-600 text-white font-bold text-xl rounded-lg hover:bg-sky-500 transition-all duration-300 transform hover:scale-105 shadow-lg shadow-sky-600/30 flex items-center justify-center gap-2 mx-auto mb-6"
+        className="px-4 sm:px-8 py-4 bg-sky-600 text-white font-bold text-xl rounded-lg hover:bg-sky-500 transition-all duration-300 transform hover:scale-105 shadow-lg shadow-sky-600/30 flex items-center justify-center gap-2 mx-auto mb-6"
       >
         <RefreshIcon className="w-6 h-6"/>
         Jugar de nuevo

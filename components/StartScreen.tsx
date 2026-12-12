@@ -11,10 +11,10 @@ interface StartScreenProps {
 
 const StartScreen: React.FC<StartScreenProps> = ({ onStart, onResume, hasSavedGame, highScore }) => {
   return (
-    <div className="text-center bg-slate-800/50 backdrop-blur-sm rounded-2xl p-8 md:p-12 shadow-2xl border border-sky-500/20">
+    <div className="text-center bg-slate-800/50 backdrop-blur-sm rounded-2xl p-4 sm:p-8 md:p-12 shadow-2xl border border-sky-500/20">
       <div className="flex justify-center items-center gap-4 mb-6">
-        <SparklesIcon className="w-12 h-12 text-yellow-400" />
-        <h1 className="text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-cyan-300">
+        <SparklesIcon className="w-7 h-7 sm:w-12 sm:h-12 text-yellow-400" />
+        <h1 className="text-2xl sm:text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-cyan-300">
           Acentúa la Frase
         </h1>
       </div>
@@ -32,8 +32,8 @@ const StartScreen: React.FC<StartScreenProps> = ({ onStart, onResume, hasSavedGa
         </div>
       )}
 
-      <div className="bg-slate-900/50 rounded-lg p-6 mb-8 border border-slate-700">
-        <h2 className="text-2xl font-semibold text-sky-400 mb-4 flex items-center justify-center gap-2"><AcademicCapIcon className="w-6 h-6"/> Cómo jugar</h2>
+      <div className="bg-slate-900/50 rounded-lg p-3 sm:p-6 mb-8 border border-slate-700">
+        <h2 className="text-xl sm:text-2xl font-semibold text-sky-400 mb-4 flex items-center justify-center gap-2"><AcademicCapIcon className="w-6 h-6"/> Cómo jugar</h2>
         <ol className="text-left list-decimal list-inside text-slate-400 space-y-2">
           <li>El juego tiene 6 niveles, con 10 frases distintas en cada uno.</li>
           <li>Haz clic en la palabra que crees que debe llevar la tilde.</li>
